@@ -32,12 +32,12 @@ button{animation:pencet 1.1s ease-in-out infinite}@keyframes pencet{0%,100%{tran
 <section class="card">
 <div id="awal">
 <div class="heart">❤️</div>
-<div class="small">🎇 malam tahun baru 🎇</div><div class="galeri"><div class="mini"><img src="foto1.jpg" alt="Grecs"></div><div class="mini"><img src="foto2.jpg" alt="Grecs"></div><div class="mini"><img src="foto3.jpg" alt="Grecs"></div><div class="mini"><img src="foto4.webp" alt="Grecs"></div><div class="mini"><img src="foto5.jpg" alt="Grecs"></div></div><div class="nama">Grecs Pinkan Nur Azizah</div><div class="tahun">2027</div>
+<div class="small">🎇 malam tahun baru 🎇</div><div class="galeri"><div class="mini"><img id="fotoKartu" src="foto1.jpg" alt="Grecs"></div><div class="mini"><img src="foto2.jpg" alt="Grecs"></div><div class="mini"><img src="foto3.jpg" alt="Grecs"></div><div class="mini"><img src="foto4.webp" alt="Grecs"></div><div class="mini"><img src="foto5.jpg" alt="Grecs"></div></div><div class="nama">Grecs Pinkan Nur Azizah</div><div class="tahun">2027</div>
 <h1>BUAT KAMU</h1>
 <p>ada sesuatu yang pengen aku bilang...</p>
 <button id="buka">pencet ini sayang 🎵</button>
 </div>
-<div id="msg"><div class="kartu-love"><span class="love-kecil" style="right:-20px;top:34px">💖</span><span class="love-kecil" style="left:-20px;top:90px;animation-delay:.3s">💕</span><span class="love-kecil" style="right:-16px;bottom:44px;animation-delay:.6s">🫶🏻</span><img src="foto1.jpg" alt="Grecs"></div>
+<div id="msg"><div class="kartu-love"><span class="love-kecil" style="right:-20px;top:34px">💖</span><span class="love-kecil" style="left:-20px;top:90px;animation-delay:.3s">💕</span><span class="love-kecil" style="right:-16px;bottom:44px;animation-delay:.6s">🫶🏻</span><img id="fotoKartu" src="foto1.jpg" alt="Grecs"></div>
 <p>Selamat tahun baru ya sayang<br>maaf klo belakangan aku sering sibuk sendiri, ngamuk sendiri, cuek sendiri 🙏🏼</p>
 <p>Bukan nya lupa sama kamu, tapi lagi mikirin banyak hal ampe ni otak rada mumet😅</p>
 <p>Biar akhir 2027 nanti udh bisa beli mobil ....... 🚘</p>
@@ -132,6 +132,18 @@ document.getElementById('balik').addEventListener('click',()=>{
   document.getElementById('awal').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 });
+</script>
+<script>
+const fotoKartu=['foto1.jpg','foto2.jpg','foto3.jpg','foto4.webp','foto5.jpg'];
+let idxFoto=0;
+setInterval(()=>{
+  const el=document.getElementById('fotoKartu');
+  if(!el||document.getElementById('msg').style.display!=='block')return;
+  idxFoto=(idxFoto+1)%fotoKartu.length;
+  el.style.opacity=0;
+  setTimeout(()=>{el.src=fotoKartu[idxFoto];el.style.opacity=1;},250);
+},2600);
+document.getElementById('fotoKartu').style.transition='opacity .25s';
 </script>
 </body>
 </html>
