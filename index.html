@@ -45,6 +45,7 @@ button{animation:pencet 1.1s ease-in-out infinite}@keyframes pencet{0%,100%{tran
 <p>Semoga tahun 2027 ini kita lebih sering ketemu, ga berantem terus, rezekiku juga makin lancar makin kaya makin banyak duit makin enak hidupnya.</p>
 <p>Aamiin Ya Allah 🤲🏼</p>
 <p class="love"><span>Lopyu Grecs Kuh 🫶🏻💖</span><span>#2027MakinKaya 💸</span><span>🎉🎇🧨</span></p>
+<div style="text-align:center"><button id="balik" type="button">← balik ke awal</button></div>
 </div>
 </section>
 </main>
@@ -135,6 +136,13 @@ function ketik(){
   ketikPara();
 }
 document.getElementById('buka').addEventListener('click',ketik);
+</script>
+<script>
+document.getElementById('balik').addEventListener('click',()=>{
+  document.getElementById('msg').style.display='none';
+  document.getElementById('awal').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
 </script>
 </body>
 </html>
