@@ -77,5 +77,24 @@ function mainMusik(){
 }
 document.getElementById('buka').addEventListener('click',mainMusik,{once:true});
 </script>
+<script>
+function suaraPetasan(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<14;i++){
+      const t=audioCtx.currentTime+Math.random()*1.6;
+      const dur=.05+Math.random()*.09;
+      const buf=audioCtx.createBuffer(1,audioCtx.sampleRate*dur,audioCtx.sampleRate);
+      const d=buf.getChannelData(0);
+      for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);
+      const src=audioCtx.createBufferSource();src.buffer=buf;
+      const f=audioCtx.createBiquadFilter();f.type='highpass';f.frequency.value=900;
+      const g=audioCtx.createGain();g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+      src.connect(f).connect(g).connect(audioCtx.destination);src.start(t);
+    }
+  }catch(e){}
+}
+document.getElementById('buka').addEventListener('click',()=>{suaraPetasan();setInterval(suaraPetasan,4200)});
+</script>
 </body>
 </html>
