@@ -57,7 +57,7 @@ function ukuran(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('
 function ledak(px=Math.random()*W,py=Math.random()*H*.55){const warna=['#ff8fbd','#ffd166','#8ec5ff','#c3ff8e','#ffffff'];for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=Math.random()*5+1;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*35,color:warna[i%warna.length]})}}
 function gambar(){x.clearRect(0,0,W,H);parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;x.globalAlpha=Math.max(p.life/90,0);x.fillStyle=p.color;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(gambar)}gambar();
 setInterval(()=>ledak(),850);ledak(W/2,H/3);
-document.getElementById('buka').onclick=()=>{document.getElementById('awal').style.display='none';document.getElementById('msg').style.display='block';for(let i=0;i<7;i++)setTimeout(()=>ledak(),i*350)};
+document.getElementById('buka').onclick=()=>{document.getElementById('awal').style.display='none';document.getElementById('msg').style.display='block';window.scrollTo(0,0);document.querySelector('.kartu-love').scrollIntoView({behavior:'instant',block:'start'});for(let i=0;i<7;i++)setTimeout(()=>ledak(),i*350)};
 </script>
 <script>
 let audioCtx;
