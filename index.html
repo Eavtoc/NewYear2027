@@ -47,7 +47,7 @@ body{min-height:100dvh;display:grid;place-items:center}
 <p>Semoga tahun 2027 ini kita lebih sering ketemu, ga berantem terus, rezekiku juga makin lancar makin kaya makin banyak duit makin enak hidupnya.</p>
 <p>Aamiin Ya Allah 🤲🏼</p>
 <p class="love"><span>Lopyu Grecs Kuh 🫶🏻💖</span><span>#2027MakinKaya 💸</span><span>🎉🎇🧨</span></p>
-<div style="text-align:center"><button id="balik" type="button" style="padding:9px 18px;font-size:13px;margin-top:34px;animation:geserKiri 1.4s ease-in-out infinite">← balik ke awal</button></div>
+<div style="text-align:center"><button id="balik" type="button" style="display:none;padding:9px 18px;font-size:13px;margin-top:34px;animation:geserKiri 1.4s ease-in-out infinite">← balik ke awal</button></div>
 </div>
 </section>
 </main>
@@ -113,7 +113,7 @@ function ketik(){
   paras.forEach(p=>p.innerHTML='');
   let pi=0;
   function ketikPara(){
-    if(pi>=paras.length)return;
+    if(pi>=paras.length){document.getElementById('balik').style.display='inline-block';return;}
     const p=paras[pi];
     const tmp=document.createElement('div');tmp.innerHTML=isi[pi];
     const teks=tmp.textContent;
