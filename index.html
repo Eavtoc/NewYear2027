@@ -59,21 +59,19 @@ document.getElementById('buka').onclick=()=>{document.getElementById('awal').sty
 let audioCtx;
 function mainMusik(){
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  const nada=[392,523.25,523.25,523.25,659.25,587.33,523.25,587.33,659.25,523.25,523.25,659.25,783.99,659.25,587.33,523.25,587.33,440,392,392];
-  const dur=[.45,.45,.45,.9,.45,.45,.45,.45,.9,.45,.45,.45,.9,.45,.45,.45,.45,.9,.9,1.4];
+  const akor=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
   let t=audioCtx.currentTime+.05;
-  nada.forEach((f,i)=>{
-    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    o.type='sine';o.frequency.value=f;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+dur[i]);
-    o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur[i]+.05);
-    const o2=audioCtx.createOscillator(),g2=audioCtx.createGain();
-    o2.type='triangle';o2.frequency.value=f/2;
-    g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.05,t+.04);g2.gain.exponentialRampToValueAtTime(.001,t+dur[i]);
-    o2.connect(g2).connect(audioCtx.destination);o2.start(t);o2.stop(t+dur[i]+.05);
-    t+=dur[i];
+  akor.forEach(ch=>{
+    ch.forEach((f,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='sine';o.frequency.value=f;
+      const mulai=t+i*.38;
+      g.gain.setValueAtTime(0,mulai);g.gain.linearRampToValueAtTime(.13,mulai+.05);g.gain.exponentialRampToValueAtTime(.001,mulai+1.7);
+      o.connect(g).connect(audioCtx.destination);o.start(mulai);o.stop(mulai+1.8);
+    });
+    t+=1.9;
   });
-  setTimeout(mainMusik,(t-audioCtx.currentTime)*1000+800);
+  setTimeout(mainMusik,(t-audioCtx.currentTime)*1000+400);
 }
 document.getElementById('buka').addEventListener('click',mainMusik,{once:true});
 </script>
@@ -81,20 +79,37 @@ document.getElementById('buka').addEventListener('click',mainMusik,{once:true});
 function suaraPetasan(){
   try{
     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    for(let i=0;i<14;i++){
-      const t=audioCtx.currentTime+Math.random()*1.6;
-      const dur=.05+Math.random()*.09;
-      const buf=audioCtx.createBuffer(1,audioCtx.sampleRate*dur,audioCtx.sampleRate);
-      const d=buf.getChannelData(0);
-      for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);
-      const src=audioCtx.createBufferSource();src.buffer=buf;
-      const f=audioCtx.createBiquadFilter();f.type='highpass';f.frequency.value=900;
-      const g=audioCtx.createGain();g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-      src.connect(f).connect(g).connect(audioCtx.destination);src.start(t);
+    for(let k=0;k<3;k++){
+      const t0=audioCtx.currentTime+k*1.4+Math.random()*.5;
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='sine';o.frequency.setValueAtTime(130,t0);o.frequency.exponentialRampToValueAtTime(38,t0+.55);
+      g.gain.setValueAtTime(.5,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.7);
+      o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+.75);
+      for(let i=0;i<40;i++){
+        const t=t0+.08+Math.random()*1.1;
+        const dur=.03+Math.random()*.05;
+        const buf=audioCtx.createBuffer(1,audioCtx.sampleRate*dur,audioCtx.sampleRate);
+        const d=buf.getChannelData(0);
+        for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,2);
+        const src=audioCtx.createBufferSource();src.buffer=buf;
+        const f=audioCtx.createBiquadFilter();f.type='bandpass';f.frequency.value=1400+Math.random()*1800;
+        const gg=audioCtx.createGain();gg.gain.setValueAtTime(.07,t);gg.gain.exponentialRampToValueAtTime(.001,t+dur);
+        src.connect(f).connect(gg).connect(audioCtx.destination);src.start(t);
+      }
     }
   }catch(e){}
 }
 document.getElementById('buka').addEventListener('click',()=>{suaraPetasan();setInterval(suaraPetasan,4200)});
+</script>
+<script>
+document.addEventListener('visibilitychange',()=>{
+  if(!audioCtx)return;
+  if(document.hidden){audioCtx.suspend();}
+  else{audioCtx.resume();}
+});
+window.addEventListener('pagehide',()=>{if(audioCtx)audioCtx.suspend();});
+window.addEventListener('blur',()=>{if(audioCtx)audioCtx.suspend();});
+window.addEventListener('focus',()=>{if(audioCtx&&!document.hidden)audioCtx.resume();});
 </script>
 </body>
 </html>
