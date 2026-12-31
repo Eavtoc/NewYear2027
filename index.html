@@ -59,21 +59,10 @@ document.getElementById('buka').onclick=()=>{document.getElementById('awal').sty
 </script>
 <script>
 let audioCtx;
+let lagu;
 function mainMusik(){
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  const akor=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
-  let t=audioCtx.currentTime+.05;
-  akor.forEach(ch=>{
-    ch.forEach((f,i)=>{
-      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type='sine';o.frequency.value=f;
-      const mulai=t+i*.38;
-      g.gain.setValueAtTime(0,mulai);g.gain.linearRampToValueAtTime(.13,mulai+.05);g.gain.exponentialRampToValueAtTime(.001,mulai+1.7);
-      o.connect(g).connect(audioCtx.destination);o.start(mulai);o.stop(mulai+1.8);
-    });
-    t+=1.9;
-  });
-  setTimeout(mainMusik,(t-audioCtx.currentTime)*1000+400);
+  if(!lagu){lagu=new Audio('musik.mp3');lagu.loop=true;lagu.volume=.75;}
+  lagu.play().catch(()=>{});
 }
 document.getElementById('buka').addEventListener('click',mainMusik,{once:true});
 </script>
@@ -106,12 +95,12 @@ document.getElementById('buka').addEventListener('click',()=>{suaraPetasan();set
 <script>
 document.addEventListener('visibilitychange',()=>{
   if(!audioCtx)return;
-  if(document.hidden){audioCtx.suspend();}
-  else{audioCtx.resume();}
+  if(document.hidden){if(audioCtx)audioCtx.suspend();if(lagu)lagu.pause();}
+  else{if(audioCtx)audioCtx.resume();if(lagu&&document.getElementById('msg').style.display==='block')lagu.play().catch(()=>{});}
 });
-window.addEventListener('pagehide',()=>{if(audioCtx)audioCtx.suspend();});
-window.addEventListener('blur',()=>{if(audioCtx)audioCtx.suspend();});
-window.addEventListener('focus',()=>{if(audioCtx&&!document.hidden)audioCtx.resume();});
+window.addEventListener('pagehide',()=>{if(audioCtx)audioCtx.suspend();if(lagu)lagu.pause();});
+window.addEventListener('blur',()=>{if(audioCtx)audioCtx.suspend();if(lagu)lagu.pause();});
+window.addEventListener('focus',()=>{if(audioCtx&&!document.hidden)audioCtx.resume();if(lagu&&!document.hidden&&document.getElementById('msg').style.display==='block')lagu.play().catch(()=>{});});
 </script>
 <script>
 let sudahKetik=false;
